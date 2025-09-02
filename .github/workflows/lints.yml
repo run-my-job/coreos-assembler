@@ -1,20 +1,13 @@
 name: lints
 
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches:
-      - main
-      - rhcos-*
-
+on: push
 permissions:
   contents: read
 
 jobs:
   shellcheck:
     name: ShellCheck
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     container: registry.ci.openshift.org/coreos/fcos-buildroot:testing-devel
     steps:
       - name: Install deps
@@ -24,7 +17,7 @@ jobs:
       - run: make shellcheck
   golangci-lint:
     name: golangci-lint
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/setup-go@v4
         with:
